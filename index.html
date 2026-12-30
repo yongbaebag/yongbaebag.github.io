@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>퀀텀파동로봇네이밍</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 24px 16px;
+      text-align: center;
+    }
+    .card {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 24px;
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 8px; color: #38bdf8; }
+    p { font-size: 0.95rem; color: #cbd5e1; line-height: 1.5; }
+    input, button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 1rem;
+    }
+    input { background: #334155; color: #fff; }
+    button { background: #38bdf8; color: #0f172a; font-weight: bold; }
+    #result {
+      margin-top: 16px;
+      padding: 12px;
+      background: #0f172a;
+      border-radius: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>퀀텀파동로봇네이밍</h1>
+    <p>오행정음성명학 · 퀀텀우주파동수 기반<br>로봇·드론 네이밍 서비스</p>
+    <input type="text" id="birth" placeholder="생년월일 숫자 입력 (예: 19560326)" />
+    <button onclick="calcWave()">내 퀀텀파동수 확인하기</button>
+    <div id="result"></div>
+  </div>
+  <script>
+    function calcWave() {
+      const val = document.getElementById('birth').value.replace(/[^0-9]/g, '');
+      if (!val) { alert('생년월일 숫자를 입력해 주세요.'); return; }
+      let sum = 0;
+      for (let ch of val) sum += parseInt(ch, 10);
+      const rem = sum % 9 || 9;
+      let group = '1-4-7';
+      if ([2, 5, 8].includes(rem)) group = '2-5-8';
+      else if ([3, 6, 9].includes(rem)) group = '3-6-9';
+      const res = document.getElementById('result');
+      res.style.display = 'block';
+      res.innerHTML = `합계: <b>${sum}</b> → 나머지: <b>${rem}</b><br>운명 파동수 그룹: <b>${group}</b>`;
+    }
+  </script>
+</body>
+</html>
